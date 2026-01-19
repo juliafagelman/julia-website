@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julia Fagelman Consulting</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: '#0F172A',
+            navyLight: '#1E293B',
+            orange: '#F97316',
+            yellow: '#efb51d',
+            blue: '#438cb2',
+            green: '#289264',
+          },
+          animation: { blob: "blob 7s infinite" },
+          keyframes: {
+            blob: {
+              "0%": { transform: "translate(0px, 0px) scale(1)" },
+              "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+              "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+              "100%": { transform: "translate(0px, 0px) scale(1)" },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .animation-delay-2000 { animation-delay: 2s; }
+    .animation-delay-4000 { animation-delay: 4s; }
+
+    /* Option A-inspired micro components */
+    .pillA {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255,255,255,0.70);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      color: rgba(15, 23, 42, 0.75);
+    }
+    .dotA { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+    .dotA.orange { background: #F97316; }
+    .dotA.yellow { background: #efb51d; }
+    .dotA.blue { background: #438cb2; }
+    .dotA.green { background: #289264; }
+
+    .heroCardA {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+    }
+    .heroCardA::before{
+      content:"";
+      position:absolute;
+      inset:-60px -60px auto auto;
+      width:220px;height:220px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(239,181,29,0.45), rgba(239,181,29,0) 60%);
+      pointer-events:none;
+    }
+    .heroCardA::after{
+      content:"";
+      position:absolute;
+      inset:auto -80px -80px auto;
+      width:260px;height:260px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(67,140,178,0.42), rgba(67,140,178,0) 60%);
+      pointer-events:none;
+    }
+    .cornerA {
+      position:absolute;
+      width:90px;height:90px;
+      border-radius:0 0 90px 0;
+      background:#efb51d;
+      opacity:0.95;
+      top:0; right:0;
+      transform: rotate(90deg);
+    }
+    .kpiRowA { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; }
+    .kpiA {
+      border:1px solid rgba(15,23,42,0.12);
+      border-radius:16px;
+      padding:14px;
+      background: rgba(255,255,255,0.70);
+    }
+    .badgeA {
+      display:inline-block;
+      padding:7px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 12px;
+      border:1px solid rgba(15,23,42,0.12);
+      white-space: nowrap;
+    }
+    .badgeA.blue { color:#438cb2; background: rgba(67,140,178,0.10); }
+    .badgeA.yellow { color:#8a6500; background: rgba(239,181,29,0.16); }
+    .badgeA.green { color:#289264; background: rgba(40,146,100,0.12); }
+.badgeA.orange { color:#F97316; background: rgba(249,115,22,0.14); }
+
+
+    /* Shapes for “My Services” cards (Option A vibe) */
+    .triA {
+      width:0;height:0;
+      border-left:18px solid transparent;
+      border-right:18px solid transparent;
+      border-bottom:32px solid #F97316;
+    }
+    .sqA { width:32px;height:32px;background:#289264;border-radius:8px; }
+    .circA { width:34px;height:34px;background:#438cb2;border-radius:999px; }
+
+    @media (max-width: 980px){
+      .kpiRowA { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slate-800 bg-white min-h-screen relative overflow-x-hidden">
+
+  <!-- NAV (Option B) -->
+  <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex justify-between items-center h-28">
+        <a href="#top" class="flex-shrink-0 flex items-center" aria-label="Go to top">
+          <img src="https://iili.io/feaArTG.png" alt="Julia Fagelman Consulting" class="h-24 w-auto object-contain">
+        </a>
+
+        <div class="hidden md:flex space-x-8 items-center">
+          <a href="#about" class="text-slate-700 hover:text-navy font-medium transition-colors duration-200">About</a>
+          <a href="#expertise" class="text-slate-700 hover:text-navy font-medium transition-colors duration-200">Areas of expertise</a>
+          <a href="#services" class="text-slate-700 hover:text-navy font-medium transition-colors duration-200">My Services</a>
+          <a href="#contact" class="px-5 py-2.5 bg-navy text-white font-medium rounded-full hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+            Let’s talk
+          </a>
+        </div>
+
+        <div class="md:hidden flex items-center">
+          <button id="mobile-menu-btn" class="text-slate-700 hover:text-navy focus:outline-none" aria-label="Open menu">
+            <i data-lucide="menu" class="w-7 h-7"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+      <div class="px-6 py-4 space-y-4 flex flex-col">
+        <a href="#about" class="mobile-link text-slate-700 hover:text-navy font-medium">About</a>
+        <a href="#expertise" class="mobile-link text-slate-700 hover:text-navy font-medium">Areas of expertise</a>
+        <a href="#services" class="mobile-link text-slate-700 hover:text-navy font-medium">My Services</a>
+        <a href="#contact" class="mobile-link text-navy font-bold">Let’s talk</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1) FIRST FOLD: Option B hero copy/style + Option A pill + Option A right card -->
+  <section id="top" class="relative pt-44 pb-24 lg:pt-48 lg:pb-28 overflow-hidden">
+    <!-- Background blobs (Option B) -->
+    <div class="absolute top-20 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+    <div class="absolute top-40 right-40 w-72 h-72 bg-yellow/25 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-8 left-20 w-80 h-80 bg-green/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <!-- Left -->
+        <div>
+          <!-- Option A pill, but change Retention -> Communication -->
+          <div class="pillA mb-6">
+            <span class="dotA orange"></span>
+            <span class="dotA yellow"></span>
+            <span class="dotA blue"></span>
+            <span class="dotA green"></span>
+            Enablement • Community • Communication
+          </div>
+
+          <h1 class="text-5xl lg:text-7xl font-bold text-navy leading-[1.08] mb-8">
+            Retention is the <br />
+            <span class="relative inline-block">
+              secret sauce
+              <svg class="absolute w-full h-3 -bottom-1 left-0 text-yellow" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" opacity="0.6" />
+              </svg>
+            </span>
+            <span class="block mt-2">for sustainable growth.</span>
+          </h1>
+
+          <p class="text-xl text-slate-600 mb-10 max-w-2xl leading-relaxed">
+            I help SaaS teams level-up product adoption, improve brand loyalty, and reduce churn through
+            <span class="font-semibold text-navy">Customer Enablement</span>,
+            <span class="font-semibold text-navy">Community Building</span>, and
+            <span class="font-semibold text-navy">Customer Marketing</span>.
+          </p>
+
+          <a href="#contact" class="inline-flex justify-center items-center px-8 py-4 bg-navy text-white text-lg font-semibold rounded-lg hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            Let’s talk
+            <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+          </a>
+        </div>
+
+    <div class="heroCardA p-4">
+  <img
+    src="https://iili.io/fgJgRNp.png"
+    alt="The power of retention done right"
+    class="w-full rounded-xl"
+  />
+</div>
+
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) SECOND FOLD: About (Option B layout + headshot) + Option A-inspired colored emphasis -->
+  <section id="about" class="py-24 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center gap-16">
+        <!-- Image -->
+        <div class="w-full md:w-1/2 relative">
+          <div class="absolute inset-0 bg-navy/90 rounded-2xl transform translate-x-4 translate-y-4"></div>
+          <div class="relative bg-white rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-[420px] sm:h-[460px] lg:h-[520px]">
+            <img
+              src="https://iili.io/fMuf06N.jpg"
+              alt="Julia Fagelman"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="w-full md:w-1/2">
+          <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-6">Hi, I’m Julia.</h2>
+          <h3 class="text-xl font-medium text-slate-700 mb-6">
+            I’ve spent the last decade obsessing over what makes customers stay.
+          </h3>
+
+          <div class="space-y-4 text-slate-600 leading-relaxed">
+            <p>
+              With more than <span class="font-bold text-blue">10 years</span> of experience in Customer
+              <span class="font-bold text-orange">Enablement</span>,
+              <span class="font-bold text-green">Marketing</span>, and
+              <span class="font-bold text-blue">Community building</span>,
+              I've seen firsthand that retention isn't just a metric, it's a culture.
+            </p>
+            <p>
+              During my time at <span class="font-bold text-orange">monday.com</span>, I helped scale customer programs from the ground up,
+              learning exactly what SaaS teams need to bridge the gap between “signed up” and “customer for life.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- 3) THIRD FOLD: Retention pillars -->
+<section id="expertise" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center mb-20">
+      <h2 class="text-3xl lg:text-5xl font-bold text-navy mb-6">
+        The Three Pillars of Retention
+      </h2>
+      <p class="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        Sustainable growth doesn't happen by accident.<br class="hidden md:block">
+        It's built on a foundation of enabled, engaged, and championed customers.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Enablement (BLUE) -->
+      <div class="p-8 rounded-2xl border border-slate-200 bg-white/80 shadow-lg hover:shadow-xl transition-all">
+        <div class="w-11 h-11 rounded-full border border-slate-200 bg-white flex items-center justify-center mb-4">
+          <span class="dotA blue"></span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3 text-blue">
+          Customer Enablement
+        </h3>
+        <p class="text-slate-600 leading-relaxed">
+          Onboarding, in-app education, and customer learning programs that shorten time-to-value
+          and drive confident product adoption.
+        </p>
+        <div class="mt-4">
+          <span class="badgeA blue">Activation + Adoption</span>
+        </div>
+      </div>
+
+      <!-- Community (ORANGE) -->
+      <div class="p-8 rounded-2xl border border-slate-200 bg-white/80 shadow-lg hover:shadow-xl transition-all">
+        <div class="w-11 h-11 rounded-full border border-slate-200 bg-white flex items-center justify-center mb-4">
+          <span class="dotA orange"></span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3 text-orange">
+          Community Building
+        </h3>
+        <p class="text-slate-600 leading-relaxed">
+          Community strategy and operations to increase engagement, build advocacy, and create
+          scalable customer-to-customer support.
+        </p>
+        <div class="mt-4">
+          <span class="badgeA orange">Engagement + Advocacy</span>
+        </div>
+      </div>
+
+      <!-- Marketing (GREEN) -->
+      <div class="p-8 rounded-2xl border border-slate-200 bg-white/80 shadow-lg hover:shadow-xl transition-all">
+        <div class="w-11 h-11 rounded-full border border-slate-200 bg-white flex items-center justify-center mb-4">
+          <span class="dotA green"></span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3 text-green">
+          Customer Marketing
+        </h3>
+        <p class="text-slate-600 leading-relaxed">
+          Lifecycle campaigns and value storytelling that strengthen relationships, expand usage,
+          and keep your product top-of-mind.
+        </p>
+        <div class="mt-4">
+          <span class="badgeA green">Lifecycle + Loyalty</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- 4) FOURTH FOLD: How to work together = title “My Services” + Option B subtitle + Option A style blocks/shapes -->
+  <section id="services" class="py-24 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="mb-14">
+        <h2 class="text-3xl lg:text-5xl font-bold text-navy mb-4">My Services</h2>
+        <p class="text-lg text-slate-600 max-w-3xl leading-relaxed">
+          Whether you need a strategic roadmap or hands-on execution, I integrate with your team to deliver results.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Consulting -->
+        <div class="p-7 rounded-2xl bg-white border border-slate-200 shadow-lg hover:shadow-xl transition-all">
+          <div class="flex items-center gap-3 mb-4" aria-hidden="true">
+            <div class="triA"></div>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2">Consulting</h3>
+          <p class="text-slate-600">
+            Strategy, audits, and roadmaps. Ideal when you want a clear plan and expert guidance.
+          </p>
+        </div>
+
+        <!-- Large projects -->
+        <div class="p-7 rounded-2xl bg-white border border-slate-200 shadow-lg hover:shadow-xl transition-all">
+          <div class="flex items-center gap-3 mb-4" aria-hidden="true">
+            <div class="sqA"></div>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2">Large projects</h3>
+          <p class="text-slate-600">
+            Full program builds (onboarding, community launches, lifecycle). Built with your team, delivered end-to-end.
+          </p>
+        </div>
+
+        <!-- Content creation -->
+        <div class="p-7 rounded-2xl bg-white border border-slate-200 shadow-lg hover:shadow-xl transition-all">
+          <div class="flex items-center gap-3 mb-4" aria-hidden="true">
+            <div class="circA"></div>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-2">Content creation</h3>
+          <p class="text-slate-600">
+            Workshops, enablement content (guides, video, in-app), and messaging that helps customers succeed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) FIFTH FOLD: Let's talk + monday embed -->
+  <section id="contact" class="py-24 bg-white relative">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-navy mb-4">Let’s talk</h2>
+        <p class="text-lg text-slate-600">
+          Share a few details below and I’ll be in touch.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+        <iframe
+          src="https://forms.monday.com/forms/embed/ebb8a3897bf6d1559fba62459b0425fd?r=use1"
+          title="Contact form"
+          class="w-full"
+          style="height: 820px; border: 0;"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (Option B) -->
+  <footer class="bg-navy text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-white font-bold text-lg">Julia Fagelman Consulting</span>
+        <p class="text-sm max-w-xs">Helping SaaS companies master retention through Enablement, Community, and Marketing.</p>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-white transition-colors" aria-label="LinkedIn">
+          <i data-lucide="linkedin" class="w-6 h-6"></i>
+        </a>
+        <a href="mailto:hello@juliafagelman.com" class="hover:text-white transition-colors" aria-label="Email">
+          <i data-lucide="mail" class="w-6 h-6"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mt-8 pt-8 border-t border-slate-800 text-center text-xs">
+      &copy; <span id="year"></span> Julia Fagelman Consulting. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+      }
+      lucide.createIcons();
+    }
+
+    mobileBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', () => { if (isMenuOpen) toggleMenu(); }));
+  </script>
+
+</body>
+</html>
